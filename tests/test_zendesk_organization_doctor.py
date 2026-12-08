@@ -828,6 +828,35 @@ class TestSummaryAndOutput(unittest.TestCase):
                       "warnings: 0", report)
         self.assertIn("All organizations clean.", report)
 
+    def test_summary_line_names_busiest_organization(self):
+        path = os.path.join(EXAMPLES, "sample.csv")
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            doctor.main([path, "--users-file",
+                         os.path.join(EXAMPLES, "users.csv"),
+                         "--as-of", "2026-12-06"])
+        output = stdout.getvalue()
+        counts = [line for line in output.splitlines()
+                  if line.startswith("Organizations: ")]
+        self.assertEqual(len(counts), 1)
+        self.assertTrue(counts[0].endswith(
+            ", busiest organization: O-114 (Too big to merge) "
+            "with 10001 tickets"), counts[0])
+
+    def test_summary_line_omits_busiest_without_ticket_counts(self):
+        text = make_csv([row(ticket_count=""),
+                         row(org_id="O-2", org_name="Other org",
+                             domain="other-org.com",
+                             external_id="EXT-2", ticket_count="")])
+        orgs, findings = run_csv(text)
+        summary = doctor.summarize(orgs, findings, AS_OF)
+        self.assertIsNone(summary["busiest_organization"])
+        report = doctor.render_text(orgs, findings, summary)
+        counts = [line for line in report.splitlines()
+                  if line.startswith("Organizations: ")]
+        self.assertEqual(len(counts), 1)
+        self.assertNotIn("busiest organization", counts[0])
+
     def test_json_output(self):
         text = make_csv([row(user_count="0", ticket_count="0")])
         orgs, findings = run_csv(text)

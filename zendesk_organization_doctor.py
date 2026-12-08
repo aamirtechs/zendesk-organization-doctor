@@ -856,9 +856,14 @@ def render_text(orgs, findings, summary):
     """Render the text report."""
     lines = [str(item) for item in findings]
     lines.append("")
-    lines.append("Organizations: %(organizations)d, findings: "
-                 "%(findings)d, errors: %(errors)d, warnings: "
-                 "%(warnings)d" % summary)
+    counts = ("Organizations: %(organizations)d, findings: "
+              "%(findings)d, errors: %(errors)d, warnings: "
+              "%(warnings)d" % summary)
+    if summary["busiest_organization"] is not None:
+        counts += (", busiest organization: %(organization)s "
+                   "(%(name)s) with %(ticket_count)d tickets"
+                   % summary["busiest_organization"])
+    lines.append(counts)
     lines.append("Zero users: %(zero_users)d, zero tickets: "
                  "%(zero_tickets)d, idle: %(idle)d, never "
                  "ticketed: %(never_ticketed)d, duplicate "

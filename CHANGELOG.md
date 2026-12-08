@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+* The one-line summary counts also name the busiest
+  organization by tickets, when any organization has a
+  known ticket count; JSON output is unchanged (#2).
+
 ## 1.0.0 - 2026-12-08
 
 Initial release.

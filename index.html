@@ -760,8 +760,14 @@ function summarize(orgs, findings, users) {
 function renderText(findings, summary) {
   var lines = findings.map(findingStr);
   lines.push("");
-  lines.push("Organizations: " + summary.organizations + ", findings: " + summary.findings +
-    ", errors: " + summary.errors + ", warnings: " + summary.warnings);
+  var counts = "Organizations: " + summary.organizations + ", findings: " + summary.findings +
+    ", errors: " + summary.errors + ", warnings: " + summary.warnings;
+  if (summary.busiest_organization !== null) {
+    counts += ", busiest organization: " + summary.busiest_organization.organization + " (" +
+      summary.busiest_organization.name + ") with " +
+      summary.busiest_organization.ticket_count.toString() + " tickets";
+  }
+  lines.push(counts);
   lines.push("Zero users: " + summary.zero_users + ", zero tickets: " + summary.zero_tickets +
     ", idle: " + summary.idle + ", never ticketed: " + summary.never_ticketed +
     ", duplicate names: " + summary.duplicate_names + ", duplicate domains: " + summary.duplicate_domains +

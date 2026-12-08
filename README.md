@@ -221,6 +221,9 @@ a per-organization health table ranked riskiest first
 total tickets, users checked against organizations
 when a users file is given, the largest organization
 by users, and the busiest organization by tickets.
+The one-line summary counts also name the busiest
+organization, when any organization has a known
+ticket count.
 
 ## Usage
 
@@ -259,7 +262,7 @@ ERROR [email-domain-mismatch] O-101: user U-4 has email domain 'other-domain.com
 ERROR [unknown-organization] O-999: user U-6 (james@nowhere.com) belongs to organization O-999, which is not in the export, so the user is filed under an organization that does not exist here
 ERROR [email-domain-mismatch] O-106: user U-8 has email domain 'acme.com', which does not match organization domain acme-corp.com, so the user may belong to a different organization
 
-Organizations: 26, findings: 27, errors: 16, warnings: 11
+Organizations: 26, findings: 27, errors: 16, warnings: 11, busiest organization: O-114 (Too big to merge) with 10001 tickets
 Zero users: 1, zero tickets: 2, idle: 2, never ticketed: 1, duplicate names: 1, duplicate domains: 1, no domain: 1, no external id: 1, duplicate external ids: 1, no notes and tags: 1, no group: 1, stale: 2, merge ceiling: 2, domain mismatch: 2, unknown organizations: 1
 
 Per-organization health table (riskiest first):
@@ -341,7 +344,7 @@ On `examples/clean.csv`, five clean organizations, it exits 0:
 
 ```
 
-Organizations: 5, findings: 0, errors: 0, warnings: 0
+Organizations: 5, findings: 0, errors: 0, warnings: 0, busiest organization: C-201 (Acme Corp) with 48 tickets
 Zero users: 0, zero tickets: 0, idle: 0, never ticketed: 0, duplicate names: 0, duplicate domains: 0, no domain: 0, no external id: 0, duplicate external ids: 0, no notes and tags: 0, no group: 0, stale: 0, merge ceiling: 0, domain mismatch: 0, unknown organizations: 0
 
 Per-organization health table (riskiest first):
@@ -381,7 +384,7 @@ WARNING [idle-organization] W-301: organization had its last ticket 2026-05-01, 
 WARNING [no-domain] W-302: organization has no domain, so routing and domain-based reports skip it
 WARNING [stale-organization] W-303: organization was last updated 2025-06-01, more than 365 days before the audit date
 
-Organizations: 3, findings: 3, errors: 0, warnings: 3
+Organizations: 3, findings: 3, errors: 0, warnings: 3, busiest organization: W-302 (No domain org) with 6 tickets
 Zero users: 0, zero tickets: 0, idle: 1, never ticketed: 0, duplicate names: 0, duplicate domains: 0, no domain: 1, no external id: 0, duplicate external ids: 0, no notes and tags: 0, no group: 0, stale: 1, merge ceiling: 0, domain mismatch: 0, unknown organizations: 0
 
 Per-organization health table (riskiest first):
